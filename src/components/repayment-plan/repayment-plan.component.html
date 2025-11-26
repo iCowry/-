@@ -1,0 +1,37 @@
+<div class="space-y-8">
+  <div class="flex justify-between items-center">
+    <h1 class="text-4xl font-bold text-gray-800">{{ t.repayment_plan_title() }}</h1>
+    <button (click)="generateAdvice()" 
+            [disabled]="!hasDebts || isLoading()"
+            class="bg-indigo-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-indigo-700 transition-colors duration-200 flex items-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed">
+      @if (isLoading()) {
+        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>{{ t.generating() }}</span>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M11.94 1.515a1 1 0 01.528.322l3.998 5.45a1 1 0 01-.154 1.528l-4.002 2.872a1 1 0 01-1.353-.263L8.24 7.237a1 1 0 01.322-1.528l3.378-2.184a1 1 0 011.002.009zM10 12.5a1 1 0 00-1 1v5a1 1 0 002 0v-5a1 1 0 00-1-1z" /><path d="M4.15 4.15a1 1 0 00-1.414 1.414l1.999 1.999a1 1 0 101.414-1.414L4.15 4.15zM12.93 11.414a1 1 0 001.414-1.414l-4.242-4.242a1 1 0 10-1.414 1.414l4.242 4.242zM4.15 15.85a1 1 0 001.414-1.414L3.56 12.43a1 1 0 10-1.414 1.414l2 2.006z" /></svg>
+        <span>{{ t.generate_ai_strategy() }}</span>
+      }
+    </button>
+  </div>
+
+  <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 min-h-[400px]">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">{{ t.personalized_strategy() }}</h2>
+    @if (!hasDebts) {
+      <div class="text-center py-10 text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+        <p class="mt-4 text-lg">{{ t.add_debts_for_strategy() }}</p>
+      </div>
+    } @else if (advice()) {
+      <div class="prose max-w-none" [innerHTML]="advice()"></div>
+    } @else {
+      <div class="text-center py-10 text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        <p class="mt-4 text-lg">{{ t.click_generate_strategy() }}</p>
+        <p>{{ t.ai_will_analyze() }}</p>
+      </div>
+    }
+  </div>
+</div>
